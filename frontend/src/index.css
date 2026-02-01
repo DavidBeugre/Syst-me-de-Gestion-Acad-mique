@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans bg-base-200 text-neutral;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-1;
+  }
+
+  .gradient-border {
+    position: relative;
+    background: white;
+    border-radius: 1rem;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    padding: 2px;
+    background: linear-gradient(135deg, #177436, #d97706);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .academic-header {
+    @apply bg-gradient-to-br from-academic-800 via-academic-700 to-academic-600 
+           text-white shadow-xl;
+  }
+
+  .stat-card {
+    @apply bg-white rounded-2xl shadow-lg p-6 border-l-4 
+           transition-all duration-300 hover:shadow-2xl hover:scale-105;
+  }
+
+  .table-modern {
+    @apply w-full bg-white shadow-md rounded-lg overflow-hidden;
+  }
+
+  .table-modern thead {
+    @apply bg-academic-700 text-white;
+  }
+
+  .table-modern tbody tr {
+    @apply hover:bg-academic-50 transition-colors duration-200;
+  }
+
+  .btn-academic {
+    @apply bg-academic-600 hover:bg-academic-700 text-white font-semibold 
+           rounded-lg transition-all duration-300 shadow-md hover:shadow-xl;
+  }
+
+  .btn-gold {
+    @apply bg-gold-600 hover:bg-gold-700 text-white font-semibold 
+           rounded-lg transition-all duration-300 shadow-md hover:shadow-xl;
+  }
+
+  .form-elegant {
+    @apply bg-white rounded-xl shadow-lg p-8 space-y-6;
+  }
+
+  .input-elegant {
+    @apply input input-bordered w-full focus:ring-2 focus:ring-academic-400 
+           focus:border-academic-500 transition-all duration-200;
+  }
+
+  .page-title {
+    @apply text-4xl font-display font-bold text-academic-800 mb-2;
+    background: linear-gradient(135deg, #334e68 0%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-title {
+    @apply text-2xl font-display font-semibold text-academic-700 mb-4 
+           border-b-2 border-gold-400 pb-2;
+  }
+
+  .animated-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .stagger-animation > * {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .stagger-animation > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-animation > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-animation > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-animation > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-animation > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-animation > *:nth-child(6) { animation-delay: 0.6s; }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #334e68 0%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-academic {
+    box-shadow: 0 10px 40px -10px rgba(51, 78, 104, 0.3);
+  }
+
+  .shadow-gold {
+    box-shadow: 0 10px 40px -10px rgba(217, 119, 6, 0.3);
+  }
+}
